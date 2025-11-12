@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+  <head>
+    <title>{{ config('app.name', 'Laravel') }}</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="description" content="{{ config('app.name', 'AppName') }} | {{ config('app.title', 'Title') }}" />
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ config('app.title', 'Title') }}">
+    <meta property="og:description" content="{{ config('app.description', 'Description') }}">
+    <meta property="og:url" content="{{ config('app.url', 'localhost') }}">
+    <meta property="og:site_name" content="{{ config('app.name', 'Laravel') }}">
+    <meta property="og:image" content="{{ config('app.image', '') }}">
+    <link rel="profile" href="https://gmpg.org/xfn/11">
+    <link rel="canonical" href="{{ config('app.url', 'localhost') }}">    
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="32x32">
+    <link rel="icon" href="logo192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="logo192.png">
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <meta name="msapplication-TileImage" content="logo192.png">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+  </body>
+</html>

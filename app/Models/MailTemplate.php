@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Contracts\Mail\Mailable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use Spatie\MailTemplates\Exceptions\MissingMailTemplate;
+use Spatie\MailTemplates\Interfaces\MailTemplateInterface;
+use Spatie\Translatable\HasTranslations;
+
+class MailTemplate extends Model implements MailTemplateInterface
+{
+    use HasTranslations;
+
+    public $translatable = ['subject', 'html_template', 'text_template', 'json_template'];
+
+    protected $fillable = ['subject', 'html_template', 'text_template', 'json_template'];
+
+    public function scopeForMailable(Builder $query, Mailable $mailable): Builder
+    {
+        return $query->where('mailable', get_class($mailable));
+    }
+
+    public static function findForMailable(Mailable $mailable): self
+    {
+        $mailTemplate = static::forMailable($mailable)->first();
+
+        if (! $mailTemplate) {
+            throw MissingMailTemplate::forMailable($mailable);
+        }
+
+        return $mailTemplate;
+    }
+
+    public function getHtmlLayout(): ?string
+    {
+        return null;
+    }
+
+    public function getTextLayout(): ?string
+    {
+        return null;
+    }
+
+    public function getVariables(): array
+    {
+        $mailableClass = $this->mailable;
+
+        if (! class_exists($mailableClass)) {
+            return [];
+        }
+
+        return $mailableClass::getVariables();
+    }
+
+    public function getVariablesAttribute(): array
+    {
+        return $this->getVariables();
+    }
+
+    public function getSubject(): string
+    {
+        return $this->subject;
+    }
+
+    public function getHtmlTemplate(): string
+    {
+        return $this->html_template;
+    }
+
+    public function getTextTemplate(): ?string
+    {
+        return $this->text_template;
+    }
+}

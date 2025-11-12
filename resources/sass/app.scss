@@ -1,0 +1,34 @@
+// Fonts
+@import url('https://fonts.googleapis.com/css?family=Nunito');
+
+// Variables
+@import 'variables';
+
+// Bootstrap
+@import '~bootstrap/scss/bootstrap';
+
+body {
+	background: #0A519D;
+	font-family: "Avenir Next" !important;
+}
+h1, h2, h3, h4, h5, h6 {
+	font-weight: 300;
+}
+.btn-success {
+	background: #2CC482;
+}
+
+.dropdown-menu {
+	left: inherit;
+}
+.nav-pills .nav-link.active,
+.nav-pills .show>.nav-link {
+	background: none;
+}
+
+.disclaimer {
+}
+
+main {
+	height: calc(100vh - 72px);
+}

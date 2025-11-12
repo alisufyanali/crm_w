@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Events;
+
+use App\Models\Upload;
+use Illuminate\Broadcasting\Channel;
+use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PresenceChannel;
+use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+class UserDocumentVerified
+{
+    use Dispatchable, InteractsWithSockets, SerializesModels;
+
+    /** @var Upload */
+    public $upload;
+    /** @var string */
+    public $url;
+    /**
+     * Create a new event instance.
+     */
+    public function __construct( Upload $upload )
+    {
+        $this->upload = $upload;
+        $this->url = env('APP_URL');
+    }
+
+    /**
+     * Get the channels the event should broadcast on.
+     *
+     * @return array<int, \Illuminate\Broadcasting\Channel>
+     */
+    public function broadcastOn(): array
+    {
+        return [];
+    }
+}
